@@ -1,0 +1,43 @@
+<div class="item" *ngIf="product">
+  <div class="item-img">
+    <img [src]="product.img" [alt]="product.name" width="300" />
+  </div>
+
+  <div class="item-info">
+    <h2>{{ product.name }}</h2>
+
+    <div class="size-choice">
+      <p>Kích cỡ:</p>
+      <button class="choices" *ngFor="let size of product.sizes"
+              (click)="selectedSize = size"
+              [class.selected]="selectedSize === size">
+        {{ size }}
+      </button>
+    </div>
+
+    <div class="color-choice size-choice">
+      <p>Màu sắc:</p>
+      <button class="evritem-color" *ngFor="let color of product.color"
+              (click)="selectedColor = color"
+              [ngStyle]="{ 'background-color': color }"
+              [attr.aria-label]="'Chọn màu ' + color"
+              [class.selected]="selectedColor === color">
+      </button>
+    </div>
+
+    <p>Giá: {{ product.cost | number }}</p>
+
+    <div class="quantity-choice">
+      <p>Số lượng:</p>
+      <div class="quantity-box">
+        <button (click)="decreaseQuantity()" [disabled]="quantity <= 1">−</button>
+        <span>{{ quantity }}</span>
+        <button (click)="increaseQuantity()">+</button>
+      </div>
+    </div>
+
+    <div class="buy-btn">
+      <button (click)="addToCart(product)">Thêm vào giỏ hàng</button>
+    </div>
+  </div>
+</div>

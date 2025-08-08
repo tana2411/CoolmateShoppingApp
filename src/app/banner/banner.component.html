@@ -1,0 +1,250 @@
+<div class="banner-header">
+     <div class="slider" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+<img *ngFor="let image of topImg " [src]="image" class ="slide"/>
+   
+   
+  
+</div>
+ <div class="bannerbtn-flex">
+        <button (click)="prev()" class="bannerbtn bannerbtn-left"><i class="fa-solid fa-arrow-left"></i></button>
+        <button (click)="next()"  class="bannerbtn bannerbtn-right"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+       
+  
+</div>
+
+
+<div class="outstanding-menu">
+<div class="menu-button">
+
+    <button (click)="selectGender('men')" class="menubtn">ĐỒ NAM</button>
+       <button  (click)="selectGender('women')" class="menubtn">ĐỒ NỮ</button> 
+</div>
+<div class="menu-flex">
+<div *ngFor="let item of wears" [routerLink]="['wear/',item.type]" class="menu-flex-item">
+  <div class="item-img">
+    <img [src]="item.img" alt="{{item.name}}" />
+  </div>
+  <p>{{item.name}}</p>
+
+</div>
+</div>
+ 
+
+
+<div class="discover">
+    <div class="discover-box">
+        <div class="box-item">
+            <div class="item-img">
+                <img src="img/main-img/men_84.avif" alt="">
+               
+            </div>
+            <div class="box-content">
+                  <h1>MEN WEAR</h1>
+                  <p>Nhập COOLNEW Giảm 30k đơn đầu tiên từ 199k</p>
+                  <button class="contentbtn">KHÁM PHÁ</button> 
+                </div> 
+        </div>
+
+         <div class="box-item">
+            <div class="item-img">
+                <img src="img/main-img/women.avif" alt="">
+            </div>
+
+            <div class="box-content">
+                  <h1>WOMEN ACTIVE</h1>
+                  <p>Tặng Cốc Coolmate cho đơn từ 500k | Freeship</p>
+                  <button class="contentbtn btn">KHÁM PHÁ</button> 
+                </div> 
+        </div>
+    </div>
+</div>
+
+<div class="look">
+<img src="img/main-img/Casual_-_Desktop.avif" alt="">
+ 
+<div class="look-content">
+    <h1>CASUALWEAR COLLECTION</h1>
+    <p>Nhập COOLNEW Giảm 30k cho đơn đầu tiên từ 199k</p>
+    <button class="contentbtn look-btn">KHÁM PHÁ</button> 
+
+
+</div>
+
+</div>
+
+
+<div class="evr-product">
+  <div class="evr-text">
+    <h2>SẢN PHẨM MẶC HÀNG NGÀY</h2>
+    <a href="">Xem thêm</a>
+  </div>
+  <div class="bannerbtn-flex">
+    <button (click)="navigate('casual', 'prev')" class="bannerbtn product-arrow">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <button (click)="navigate('casual', 'next')" class="bannerbtn product-arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+  <div class="evr-menu">
+    <div #sliderCasual class="slider-container">
+      <div class="slider-track">
+        <ng-container *ngFor="let item of typeItem">
+          <div *ngIf="item.type === 'casual'" class="evrmenu-item">
+            <div class="typ">
+              <div class="evrmenu-item-img">
+                <img [src]="item.img" [routerLink]="['/clothes',item.id]" alt="">
+                <div class="item-size">
+                  <h4>Thêm nhanh vào giỏ hàng +</h4>
+                  <div class="size-choice">
+                    <button *ngFor="let sizeItem of item.sizes" class="choices">
+                      {{ sizeItem }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="evrtem-cost">
+                <div class="evrmenu-item-color">
+                  <button *ngFor="let e of item.color" [style.backgroundColor]="e" class="evritem-color"></button>
+                </div>
+                <p>{{ item.name }}</p>
+                <h4 class="cost">{{ item.cost | myPipe }}</h4>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="look">
+<img src="img/main-img/Running_-_Desktop1.avif" alt="">
+ 
+<div class="look-content">
+    <h1>RUNNING COLLECTION</h1>
+    <p>Nhập COOLNEW Giảm 30k cho đơn đầu tiên từ 199k</p>
+    <button class="contentbtn look-btn">KHÁM PHÁ</button> 
+
+
+</div>
+
+</div>
+
+
+
+<div class="evr-product">
+  <div class="evr-text">
+    <h2>SẢN PHẨM MẶC CHẠY BỘ</h2>
+    <a href="">Xem thêm</a>
+  </div>
+  <div class="bannerbtn-flex">
+    <button (click)="navigate('gym', 'prev')" class="bannerbtn product-arrow">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <button (click)="navigate('gym', 'next')" class="bannerbtn product-arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+  <div class="evr-menu">
+    <div #sliderGym class="slider-container">
+      <div class="slider-track">
+        <ng-container *ngFor="let item of typeItem">
+          <div *ngIf="item.type === 'gym'" class="evrmenu-item">
+            <div class="typ">
+              <div class="evrmenu-item-img">
+                <img [src]="item.img" [routerLink]="['/clothes',item.id]" alt="">
+                <div class="item-size">
+                  <h4>Thêm nhanh vào giỏ hàng +</h4>
+                  <div class="size-choice">
+                    <button *ngFor="let sizeItem of item.sizes" class="choices">
+                      {{ sizeItem }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="evrtem-cost">
+                <div class="evrmenu-item-color">
+                  <div class="evr-it-bd" *ngFor="let e of item.color">
+                    <button [style.backgroundColor]="e" class="evritem-color"></button>
+                  </div>
+                </div>
+                <p>{{ item.name }}</p>
+                <h4 class="cost">{{ item.cost | myPipe }}</h4>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="care-and-share">
+    <img src="img/main-img/mceclip33.avif" alt="">
+</div>
+
+
+<div class="privilege">
+    <div class="privilege-flex">
+        <div class="privilege-item pri-left">
+            <h3>Đặc quyền dành cho <span>399.762</span> thành viên CoolClub
+</h3>
+
+
+
+
+<div class="item-gift">
+
+<div class="gift">
+    <h4>Mời bạn bè </h4>
+    <h4>hoàn tiền 10% CoolCash</h4>
+    
+    <img src="img/main-img/mceclip3_41.png" alt=""></div>
+    <div class="gift">
+    <h4>Hoàn tiền đến 7% </h4>
+    <h4>(X2 vào thứ 6)</h4>
+    
+    <img src="img/main-img/mceclip3_41.png" alt=""></div>
+    <div class="gift">
+   <h4>Quà tặng sinh nhật, </h4>
+    <h4>quà dịp đặc biệt</h4>
+    
+    <img src="img/main-img/mceclip3_41.png" alt=""></div>
+    </div>
+    
+</div>
+<div class="vertical-fading-line"></div>
+  <div class="privilege-item pri-right">
+
+<h3>HOẠT ĐỘNG GẦN ĐÂY</h3>
+
+<div class="marquee">
+  <div class="marquee-content">
+
+Thachhien Thachhien vừa được cộng 2.000 CoolCash từ ĐH #3xxx024 
+Thachhien Thachhien vừa được cộng 2.000 CoolCash từ ĐH #3xxx024
+Thachhien Thachhien vừa được cộng 2.000 CoolCash từ ĐH #3xxx024  </div>
+</div>
+
+<div class="marquee">
+  <div class="marquee-content">
+
+Thachhien Thachhien vừa được cộng 2.000 CoolCash từ ĐH #3xxx024 
+Thachhien Thachhien vừa được cộng 2.000 CoolCash từ ĐH #3xxx024
+Thachhien Thachhien vừa được cộng 2.000 CoolCash từ ĐH #3xxx024  </div>
+</div>
+
+<button>KHÁM PHÁ COOLCLUB <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+
+</div>
+
+
+
+</div>
+

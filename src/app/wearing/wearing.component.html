@@ -1,0 +1,85 @@
+ <div class="cart-notification" *ngIf="showNotification">
+    ✅ Đã thêm vào giỏ hàng
+  </div>
+
+<div class="menu">
+  
+  <div class="menu-filter"><div class="filter-color">
+  <p>Màu sắc</p>
+  <div class="color-flex">
+    <div *ngFor="let color of allColors" class="color-circle">
+      <button 
+        class="color" 
+        [ngStyle]="{ 'background-color': color }" 
+        [class.selected]="selectedColor === color"
+        (click)="filterByColor(color)">
+      </button>
+      <p class="cl-text">{{ color }}</p>
+    </div>
+  </div>
+</div>
+<div class="sizes-flex"><button  *ngFor="let size of allSizes" 
+        (click)="filterBySize(size)"
+        [class.selected]="selectedSize === size">
+  {{ size }}
+</button></div>
+
+
+<div class="filter-cost">
+  <p>Giá</p>
+  <div class="cost-flex">
+   <label 
+  *ngFor="let range of costRanges"
+  [class.selected-label]="isCostRangeSelected(range[0], range[1])">
+  <input type="checkbox" (change)="filterByCost(range[0], range[1], $event)">
+{{ range[1] === 99999999 ? ('> ' + (range[0] | myPipe)) : (range[0] | myPipe) + ' - ' + (range[1] | myPipe) }}
+  </label>
+
+  </div>
+</div>
+</div>
+
+
+<div class="item">
+  <div *ngFor="let product of products,let i = index" class="evrmenu-item">
+    <div class="evrmenu-item-img">
+      <img [src]="product.img" [routerLink]="['/clothes',product.id]" [alt]="product.name">
+      <div class="item-size">
+        <h4>Thêm nhanh vào giỏ hàng +</h4>
+        <div class="size-choice">
+         <button *ngFor="let size of product.sizes" class="choices"
+        (click)="selectSize(product, size)"
+        [class.selected]="selectedOptions[product.id]?.size === size">
+  {{ size }}
+</button>
+        </div>
+      </div>
+    </div>
+    <div class="evrtem-cost">
+      <div class="evrmenuitem">
+       <button *ngFor="let color of product.color"
+       class="evritem-color"
+        (click)="selectColor(product.id, color)"
+        [ngStyle]="{ 'background-color': color }"
+        [class.selected]="selectedOptions[product.id]?.color === color">
+</button>
+      </div>
+      <p>{{ product.name }}</p>
+      <h4 class="cost">{{ product.cost | myPipe }}</h4>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+
+<div class="buy-completed">
+  <p>Đã thêm vào giỏ hàng</p>
+</div>
+
+
+
+
+
+ 

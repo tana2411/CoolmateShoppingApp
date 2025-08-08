@@ -1,0 +1,288 @@
+
+
+.menu {
+display: flex;
+}
+.menu-filter{   width: 280px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-family: Arial, sans-serif;
+}
+.menu-filter > p {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.filter-sizes, .filter-color, .filter-cost {
+  margin-bottom: 24px;
+}
+
+.filter-sizes p,
+.filter-color p,
+.filter-cost p {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Sizes */
+.sizes-flex {
+  display: inline-block;
+  margin: 4px;
+}
+
+.sizes-flex button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.sizes-flex button.selected {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+.sizes-flex button:hover {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* Colors */
+.color-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60px;
+}
+
+
+.color-circle .color.selected {
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.6);
+  transform: scale(1.15);
+}
+
+
+.color-circle button.color {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-circle button.color:hover {
+  transform: scale(1.1);
+  border-color: #666;
+}
+
+.cl-text {
+  margin-top: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Cost */
+.cost-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cost-flex label.selected-label {
+  background-color: #e6f0ff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+
+.cost-flex input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.cost-flex label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: start;
+  padding: 20px;
+}
+
+/* Khối mỗi sản phẩm */
+.evrmenu-item {
+  width: 220px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+  transition: box-shadow 0.3s;
+  position: relative;
+}
+
+.evrmenu-item:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Ảnh sản phẩm */
+.evrmenu-item-img {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+
+.evrmenu-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay chọn size */
+.item-size {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.evrmenu-item-img:hover .item-size {
+  opacity: 1;
+}
+
+/* Size buttons */
+.size-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.choices {
+  padding: 4px 10px;
+  background-color: #fff;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+}
+
+.choices:hover {
+  background-color: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* Thông tin dưới ảnh */
+.evrtem-cost {
+  padding: 12px;
+  text-align: center;
+}
+
+/* Màu sắc */
+.evrmenu-item-color {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.evritem-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.evritem-color:hover {
+  transform: scale(1.1);
+  border-color: #555;
+}
+
+/* Tên và giá */
+.evrtem-cost p {
+  font-weight: 500;
+  margin: 6px 0;
+}
+
+.cost {
+  color: #e53935;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+.selected {
+  border: 2px solid #007bff;
+  box-shadow: 0 0 3px #007bff;
+  transform: scale(1.05);
+}
+
+
+
+.buy-completed {
+background-color: black;
+color: white;
+display: none;
+}
+
+
+
+
+.cart-icon-container {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-notification {
+  position: absolute;
+  top: 50;
+  
+  background-color: #28a745;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  opacity: 1;
+  animation: fadeOut 3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+  0%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; display: none; }
+}

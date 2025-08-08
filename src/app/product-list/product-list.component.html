@@ -1,0 +1,31 @@
+<div class="product-list">
+  <div *ngFor="let product of products" class="product-card">
+    <div class="product-img" [routerLink]="['/clothes', product.id]">
+      <img [src]="product.img" [alt]="product.name" />
+    </div>
+    <div class="product-info">
+      <div class="size-select" *ngIf="product.sizes?.length">
+        <h4>Chọn size:</h4>
+        <div class="sizes">
+          <button *ngFor="let size of product.sizes"
+                  (click)="selectSize(product, size)"
+                  [class.selected]="selectedOptions[product.id]?.size === size">
+            {{ size }}
+          </button>
+        </div>
+      </div>
+
+      <div class="colors" *ngIf="product.color?.length">
+        <h4>Màu:</h4>
+        <div class="color-dots">
+          <button *ngFor="let color of product.color"
+                  [style.backgroundColor]="color"
+                  class="color-dot"></button>
+        </div>
+      </div>
+
+      <h3>{{ product.name }}</h3>
+      <h4 class="price">{{ product.cost | myPipe }}</h4>
+    </div>
+  </div>
+</div>

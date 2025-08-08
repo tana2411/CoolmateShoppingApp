@@ -1,0 +1,29 @@
+
+
+
+<h2 class="cart-title">🛒 Giỏ hàng của bạn</h2>
+
+<!-- Hiển thị nếu giỏ hàng có sản phẩm -->
+<div *ngIf="cartItems.length > 0; else emptyCart">
+  <div *ngFor="let item of cartItems" class="cart-item">
+
+   
+    <div class="cart-item-info">
+               <button (click)="remove(item)" class="remove">X</button>
+
+      <img [src]="item.img" alt="">
+      <p class="item-name">{{ item.name }}</p>
+      <p><strong>Size:</strong> {{ item.size }}</p>
+      <p><strong>Màu:</strong> 
+        <span class="color-circle" [ngStyle]="{ 'background-color': item.color }"></span>
+      </p>
+      <p><strong>Số lượng:</strong> {{ item.quantity }}</p>
+      <p><strong>Giá:</strong> {{ item.cost | currency:'VND' }}</p>
+    </div>
+
+  </div>
+</div>
+
+<ng-template #emptyCart>
+  <p class="empty-message">🛒 Giỏ hàng của bạn đang trống.</p>
+</ng-template>

@@ -1,0 +1,185 @@
+/* Khối sản phẩm */
+.item {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 40px 0;
+  width: 100%;
+  padding: 24px;
+  background-color: #f9f9f9;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+/* Ảnh sản phẩm */
+.item-img img {
+  width: 300px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Thông tin sản phẩm */
+.item-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.item-info h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.item-info p {
+  font-size: 16px;
+  color: #555;
+  margin: 4px 0;
+}
+
+/* Vùng chọn size */
+.size-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  margin-top: 6px;
+  align-items: center;
+  min-height: 40px; /* Ngăn layout bị đẩy khi chọn */
+}
+
+/* Nút chọn size */
+.choices {
+  box-sizing: border-box;
+  padding: 6px 14px;
+  background-color: #fff;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 48px;
+  min-height: 32px;
+}
+
+.choices:hover {
+  background-color: #f0f0f0;
+}
+
+.choices.selected {
+  border: 2px solid #007bff;
+  background-color: #e6f0ff;
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* Vùng chọn màu */
+.color-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  margin-top: 6px;
+  align-items: center;
+  min-height: 40px; /* Tránh layout bị đẩy khi chọn */
+}
+
+/* Nút chọn màu */
+.evritem-color {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.evritem-color:hover {
+  border-color: #666;
+}
+
+.evritem-color.selected {
+  border-color: #007bff;
+  box-shadow: 0 0 3px #007bff;
+}
+
+/* Dùng chung cho cả size và màu nếu có selected class */
+.selected {
+  box-sizing: border-box;
+}
+
+/* Nếu bạn có dùng class này trước */
+.color-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.quantity-choice {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.quantity-box button {
+  padding: 6px 12px;
+  border: none;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.quantity-box button:hover {
+  background-color: #ddd;
+}
+
+.quantity-box span {
+  padding: 6px 16px;
+  min-width: 30px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.buy-btn {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.buy-btn button {
+  padding: 10px 24px;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.buy-btn button:hover {
+  background-color: #0056b3;
+  transform: scale(1.03);
+}
+
+.buy-btn button:active {
+  transform: scale(0.97);
+}

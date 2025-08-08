@@ -1,0 +1,100 @@
+.box1{
+    
+    margin-top: 30px;
+    width: 100%;
+    height: 100%;
+  
+    padding:0 120px;
+    box-sizing: border-box;
+}
+.box1 p{
+    font-size:0.8rem
+}
+.box1 img{
+margin-top: 10px;
+    width: 100%;
+    ;
+}
+
+.box2{  margin-top: 80px;
+    width: 100%;
+    height: 100%;
+  
+    padding:0 120px;
+    box-sizing: border-box;}
+
+.box2 p{
+    font-size:1rem;
+    margin-top: 10px;
+    color: #000;
+}
+.intro{ text-align: center;}
+
+
+.box2 .privilege{
+
+
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+   
+    justify-content: space-between;
+    align-items: flex-start;
+
+}
+
+.box2 .privilege .privilege-item{
+width:32%;
+
+display: flex;
+flex-direction: column;
+}
+.box2 .privilege img{
+    width: 100%;
+    height: 100%;
+}
+
+.box2 .privilege p{
+  font-size: 0.8rem;
+    color: #000;
+    margin-top: 10px;
+
+}
+
+
+.box2 .privilege h4{
+    margin-top: 20px;
+}
+
+
+.box3{
+margin-top: 80px;
+    width: 100%;
+    height: 100%;
+  
+    padding:0 120px 50px 120px;
+    box-sizing: border-box;
+    background-color: #f2f2f2;
+
+    
+}
+
+.box3 .moment {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+
+
+}
+.box3 h1{padding-top: 50px;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2rem;
+    color: #000;
+}
+.box3 .moment img{
+width: 195px;
+    height: 250px;
+    padding: 10px;
+    
+}
